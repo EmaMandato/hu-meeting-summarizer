@@ -62,19 +62,27 @@ python app.py
 
 ### 1. Word error rate on 100 utterances (Google FLEURS, Hungarian)
 
-- Data: first 100 utterances of the `hu_hu` **test** split of
-  [google/fleurs](https://huggingface.co/datasets/google/fleurs).
-- Normalization (applied to reference and hypothesis): Unicode NFC, lowercase, punctuation removed,
-  whitespace collapsed. Hungarian accented letters are kept.
-- Metric: corpus WER = (substitutions + deletions + insertions) / reference words, plus CER.
-- Uncertainty: 95% confidence interval from 10,000 bootstrap resamples of the 100 utterances.
-- Run: `python eval/wer_fleurs.py --model small --n 100`, or open `eval/run_wer_colab.ipynb` in Colab (GPU).
+- **Data:** first 100 utterances of the `hu_hu` **test** split of
+  [google/fleurs](https://huggingface.co/datasets/google/fleurs) (read speech, 16 kHz).
+- **Models:** off-the-shelf Whisper `small` and `large-v3` via faster-whisper (float16, RTX 4060), language forced to Hungarian.
+- **Normalization** (reference and hypothesis): Unicode NFC, lowercase, punctuation removed, whitespace collapsed; Hungarian accented letters kept.
+- **Metrics:** corpus WER = (substitutions + deletions + insertions) / reference words, and CER.
+- **Uncertainty:** 95% confidence interval from 10,000 bootstrap resamples of the utterances. The model comparison uses a paired bootstrap on the same utterances.
+- **Run:** `python eval/wer_fleurs.py --model small` and `--model large-v3`, then `python eval/report_wer.py`.
 
-| Model | WER | 95% CI | CER | Sub / Del / Ins |
-| --- | --- | --- | --- | --- |
-| Whisper small | TODO | TODO | TODO | TODO |
+| Model | WER | 95% CI | CER | Sub / Del / Ins | Time (100 utt.) |
+| --- | --- | --- | --- | --- | --- |
+| Whisper small | 38.5% | 35.1–41.9% | 10.5% | 611 / 62 / 81 | 80 s |
+| Whisper large-v3 | 13.8% | 11.9–15.7% | 4.2% | 213 / 13 / 44 | 261 s |
 
-Per-utterance results: `results/wer_small.csv`.
+**Paired comparison:** large-v3 reduces WER by 24.7 points (95% paired bootstrap CI 21.7–27.7). It is better on 94 of 100 utterances, worse on 2 and equal on 4.
+
+**Interpretation:**
+- The larger model is about 3× more accurate and about 3× slower; the confidence intervals do not overlap, so the gain is not a sampling effect.
+- For both models, WER is about 3–4× CER and most errors are substitutions. Hungarian is agglutinative: one wrong suffix makes the whole word count as an error, so WER penalizes Hungarian more than character-level errors suggest.
+- Limitation: FLEURS is clean read speech; real lectures and meetings (spontaneous speech, noise, names) will have a higher WER.
+
+Full report with per-utterance distribution and the hardest examples: [`results/wer_report.md`](results/wer_report.md). Per-utterance data: `results/wer_small.csv`, `results/wer_large-v3.csv`.
 
 ### 2. Human quality rating of 5 summaries
 

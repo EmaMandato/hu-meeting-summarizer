@@ -1,0 +1,15 @@
+{
+  "model": "large-v3",
+  "dataset": "google/fleurs hu_hu test",
+  "n_utterances": 100,
+  "wer": 0.1377,
+  "wer_95ci": [
+    0.1186,
+    0.1568
+  ],
+  "cer": 0.0424,
+  "substitutions": 213,
+  "deletions": 13,
+  "insertions": 44,
+  "seconds": 261.3
+}
