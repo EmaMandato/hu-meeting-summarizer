@@ -1,0 +1,15 @@
+{
+  "means": {
+    "faithfulness": 4.65,
+    "coverage": 4.3,
+    "action_items": 4.6,
+    "readability": 4.5,
+    "overall": 4.52
+  },
+  "agreement": {
+    "pairs": 15,
+    "exact": 0.5333333333333333,
+    "within_1": 0.8666666666666667,
+    "mean_abs_diff": 0.5666666666666667
+  }
+}

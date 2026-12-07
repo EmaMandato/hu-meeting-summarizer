@@ -4,3 +4,6 @@ __pycache__/
 .venv/
 flagged/
 .gradio/
+eval/samples/*.mp3
+eval/samples/*.wav
+eval/samples/*.m4a

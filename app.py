@@ -4,7 +4,20 @@ from __future__ import annotations
 import gradio as gr
 
 from summarizer import summarize, to_markdown
-from transcribe import DEFAULT_MODEL, transcribe
+from transcribe import BACKEND, DEFAULT_MODEL, transcribe
+
+ASR_LABEL = "whisper-large-v3 via Groq API" if BACKEND == "groq" else f"{DEFAULT_MODEL}, faster-whisper"
+
+# Hugging Face ZeroGPU Spaces expect at least one @spaces.GPU function at startup.
+# Transcription runs on Groq there, so this is only a placeholder; locally `spaces` is absent and this is skipped.
+try:
+    import spaces
+
+    @spaces.GPU(duration=5)
+    def _zerogpu_placeholder():
+        return True
+except ImportError:
+    pass
 
 
 def run(audio_path: str | None, output_language: str):
@@ -23,7 +36,7 @@ def run(audio_path: str | None, output_language: str):
 with gr.Blocks(title="Hungarian lecture & meeting summarizer") as demo:
     gr.Markdown(
         "# Hungarian lecture & meeting summarizer\n"
-        f"Transcribes Hungarian audio with Whisper (`{DEFAULT_MODEL}`, faster-whisper), "
+        f"Transcribes Hungarian audio with Whisper (`{ASR_LABEL}`), "
         "then writes a summary and action items with an LLM."
     )
     with gr.Row():

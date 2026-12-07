@@ -1,6 +1,11 @@
-sample_id,source,duration_min,faithfulness,coverage,action_items,readability,notes
-s1,,,,,,,
-s2,,,,,,,
-s3,,,,,,,
-s4,,,,,,,
-s5,,,,,,,
+sample_id,rater,source,duration_min,faithfulness,coverage,action_items,readability,notes
+s1,A,,,5,5,5,5,
+s2,A,,,5,3,5,3,
+s3,A,,,5,5,5,3,
+s4,A,,,5,5,5,5,
+s5,A,,,3,3,3,5,"TV debate: ASR misspelled Madách (main argument missed); figurative ""pass the ball"" extracted as action item"
+s1,B,,,5,5,,4,no action items found (did not score this criterion)
+s2,B,,,5,4,,5,statements are true; some language problems
+s3,B,,,5,5,,5,the best and easiest one
+s4,B,,,5,4,,5,
+s5,B,,,3.5,4,,5,faithfulness rated 3-4; action items: no idea
