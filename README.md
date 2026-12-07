@@ -34,7 +34,6 @@ audio (upload / microphone)
   the same Whisper large-v3 runs through Groq's API (`WHISPER_BACKEND=groq`).
 - **Summary:** any OpenAI-compatible chat API; we use `openai/gpt-oss-120b` on Groq. The prompt asks for JSON,
   forbids invented facts and warns that the transcript may contain recognition errors.
-- No speaker diarization (not required).
 
 ## Usage
 
@@ -84,7 +83,7 @@ cuDNN 9 libraries (see the faster-whisper README); without them it runs on the C
 94 of 100 utterances, worse on 2 and equal on 4.
 
 **Interpretation:**
-- The larger model is about 3× more accurate and about 3× slower; the confidence intervals do not overlap, so the gain is not a sampling effect.
+- The larger model is about 3× more accurate and about 3× slower.
 - For both models WER is about 3–4× CER and most errors are substitutions. Hungarian is agglutinative: one wrong suffix makes the whole word count as an error, so WER penalizes Hungarian more than the character-level errors suggest.
 - FLEURS is clean read speech; real lectures and meetings (spontaneous speech, noise, proper names) will have a higher WER.
 
@@ -115,8 +114,7 @@ Per-sample scores and comments: [`results/human_rating.md`](results/human_rating
 ## Experiences and lessons learned
 
 **Tools.** I used Claude (Anthropic) as a coding and planning assistant: project structure, the Gradio app, the
-evaluation scripts and debugging. Key prompts were a description of the assignment with "keep it simple, I have
-little time", and follow-ups with the exact error messages from my terminal. The summarization prompt is in
+evaluation scripts and debugging. Key prompts were a description of the assignment and follow-ups with the exact error messages from my terminal. The summarization prompt is in
 `summarizer.py`.
 
 **What had to be fixed by hand or with extra debugging:**
@@ -148,7 +146,6 @@ transcribe.py              Whisper transcription (faster-whisper locally, or Gro
 summarizer.py              LLM summary + action items
 eval/wer_fleurs.py         WER on FLEURS with bootstrap CI
 eval/report_wer.py         readable WER report + paired model comparison
-eval/run_wer_colab.ipynb   optional Colab run of the WER evaluation
 eval/run_samples.py        transcribe + summarize all audio files in eval/samples
 eval/human_rating.md       rating rubric and procedure
 eval/ratings.csv           human scores (2 raters × 5 summaries)
